@@ -1,0 +1,1 @@
+print("Ahoj, tohle je první soubor")
