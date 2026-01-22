@@ -1,0 +1,52 @@
+import time
+import random
+from PIL import Image
+
+
+grid = [1, 0, 0, 0, 0, 0, 0, 1,
+        0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0,
+        1, 0, 0, 0, 0, 0, 0, 1]
+
+
+# teplota = random.uniform(-10, 35)
+# tlak = random.uniform(980, 1050)
+# print(f"Teplota : {teplota}°C")
+# print(f"Tlak : {tlak} hPa")
+i = 0
+while i < 10:
+    for i in range(10):
+        teplota = random.uniform(-10, 35)
+        tlak = random.uniform(980, 1050)
+
+        print(f"Teplota : {teplota:.2f}°C")
+        print(f"Tlak : {tlak:.2f} hPa")
+
+        img = Image.new('RGB', (8, 8), "white")
+        pixels = img.load()
+
+        if teplota > 30 and tlak < 1000:
+            pixels[4, 4] = (225, 100, 0) 
+            img.show()
+            break # Exits the 'for' loop
+            
+        elif teplota < 0 and tlak > 1020:
+            pixels[4, 4] = (100, 0, 225) 
+            img.show()
+            break 
+            
+        else:
+            pixels[4, 4] = (255, 0, 0) # Red
+            img.show()
+            
+           
+
+
+img = Image.new('RGB', (8, 8), "white")
+pixels = img.load()
+pixels[4, 4] = (255, 0, 0)
+img.show()
